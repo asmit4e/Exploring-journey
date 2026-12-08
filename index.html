@@ -1,439 +1,500 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" style="background-color:#050811;color:#f8fafc;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wanderlust Chronicles - A World of Wonders</title>
-    <!-- Tailwind CSS for a modern, responsive layout -->
+    <title>Asmit Singh | Software & AI Systems Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Lora for elegant typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            /* UPDATED: New transparent blue background with a light dot pattern */
-            background-color: #eff6ff; /* blue-50 */
-            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2393c5fd' fill-opacity='0.4'%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
         }
-        h1, h2, h3, h4 {
-            font-family: 'Lora', serif;
-        }
-        /* Style for cards and interactive elements */
-        .card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-        /* Hero Video Background */
-        #hero-video {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            z-index: -1;
-            transform: translateX(-50%) translateY(-50%);
-            background-size: cover;
-        }
-        .hero-overlay {
-            background: rgba(0, 0, 0, 0.5);
-        }
-        /* Interactive Map Styles */
-        #map-container {
-            position: relative;
-            max-width: 600px;
-            height: 500px;
-            margin: auto;
-            background-color: #f8fafc; /* Overriding body bg for clarity */
-            border-radius: 2rem;
-            border: 2px solid #e2e8f0;
-        }
-        .map-marker {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background-color: #ef4444; /* red-500 */
-            border-radius: 50%;
-            border: 3px solid white;
-            box-shadow: 0 0 10px rgba(0,0,0,0.5);
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-        .map-marker:hover {
-            transform: scale(1.6);
-            background-color: #dc2626; /* red-600 */
-        }
-        .map-marker .tooltip {
-            visibility: hidden;
-            width: 160px;
-            background-color: #1f2937; /* gray-800 */
-            color: #fff;
-            text-align: center;
-            border-radius: 8px;
-            position: absolute;
-            z-index: 1;
-            bottom: 150%;
-            left: 50%;
-            margin-left: -80px;
-            opacity: 0;
-            transition: opacity 0.3s;
-            overflow: hidden;
-        }
-        .map-marker:hover .tooltip {
-            visibility: visible;
-            opacity: 1;
-        }
-        .tooltip img {
-            width: 100%;
-            height: 90px;
-            object-fit: cover;
-        }
-        .tooltip .tooltip-text {
-            padding: 8px;
-            font-weight: bold;
-        }
-        /* Lightbox for Gallery */
-        #lightbox {
-            background-color: rgba(0, 0, 0, 0.9);
-            transition: opacity 0.3s ease-in-out;
-        }
-        #lightbox img {
-            max-width: 90vw;
-            max-height: 85vh;
-            animation: zoomIn 0.3s ease-in-out;
-        }
-        @keyframes zoomIn {
-            from { transform: scale(0.8); }
-            to { transform: scale(1); }
-        }
-        /* Scroll Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        /* Special section style */
-        .special-section {
-            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-        }
-    </style>
+    </script>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="text-gray-800">
+<body style="background-color:#050811;color:#f8fafc;" class="antialiased selection:bg-emerald-400/30 selection:text-emerald-200">
 
-    <!-- Header & Navigation -->
-    <header id="header" class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-md">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-gray-800 tracking-wider">Wanderlust Chronicles</a>
-            <div class="hidden md:flex space-x-8 font-medium">
-                <a href="#special-blessing" class="text-gray-600 hover:text-red-500 transition-colors">Blessings</a>
-                <a href="#map" class="text-gray-600 hover:text-red-500 transition-colors">Map</a>
-                <a href="#destinations" class="text-gray-600 hover:text-red-500 transition-colors">Destinations</a>
-                <a href="#rafting" class="text-gray-600 hover:text-red-500 transition-colors">Adventure</a>
-                <a href="#contact" class="text-gray-600 hover:text-red-500 transition-colors">Contact</a>
+    <!-- Interactive Neural Constellation Canvas -->
+    <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Top Command Navigation -->
+    <header class="fixed top-0 w-full z-50 border-b border-white/10 bg-[#050811]/85 backdrop-blur-xl">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="font-display text-xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span>ASMIT<span class="text-cyan-400">.SYS</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-cyan-400 transition">Architecture</a>
+                <a href="#skills" class="hover:text-cyan-400 transition">Tech Matrix</a>
+                <a href="#projects" class="hover:text-cyan-400 transition">Deployments</a>
+                <a href="#journey" class="hover:text-cyan-400 transition">Credentials</a>
+                <a href="#ai-assistant" class="px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-500/25 transition flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    LIVE NVIDIA AI
+                </a>
+                <a href="#contact" class="px-4 py-2 rounded-lg bg-white text-slate-950 font-semibold text-xs hover:bg-cyan-300 transition">
+                    Hire / Connect
+                </a>
             </div>
-            <div class="md:hidden">
-                <button id="menu-btn" class="text-gray-800 focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                </button>
-            </div>
+
+            <button id="mobile-menu-button" class="md:hidden text-slate-200 hover:text-cyan-400 p-2" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
         </nav>
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 bg-white shadow-inner">
-            <a href="#special-blessing" class="block py-2 text-gray-600 hover:text-red-500">Blessings</a>
-            <a href="#map" class="block py-2 text-gray-600 hover:text-red-500">Map</a>
-            <a href="#destinations" class="block py-2 text-gray-600 hover:text-red-500">Destinations</a>
-            <a href="#rafting" class="block py-2 text-gray-600 hover:text-red-500">Adventure</a>
-            <a href="#contact" class="block py-2 text-gray-600 hover:text-red-500">Contact</a>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-[#080d1a] border-b border-white/10 px-6 py-4 space-y-3 text-sm">
+            <a href="#about" class="block text-slate-300 hover:text-cyan-400">Architecture</a>
+            <a href="#skills" class="block text-slate-300 hover:text-cyan-400">Tech Matrix</a>
+            <a href="#projects" class="block text-slate-300 hover:text-cyan-400">Deployments</a>
+            <a href="#journey" class="block text-slate-300 hover:text-cyan-400">Credentials</a>
+            <a href="#ai-assistant" class="block text-emerald-400 font-mono">Live NVIDIA AI</a>
+            <a href="#contact" class="block text-cyan-400 font-semibold">Hire / Connect</a>
         </div>
     </header>
 
-    <main>
-        <!-- Hero Section with Video Background -->
-        <section class="relative h-screen flex items-center justify-center text-white overflow-hidden">
-            <video autoplay loop muted playsinline id="hero-video">
-                <source src="https://assets.mixkit.co/videos/preview/mixkit-people-at-the-taj-mahal-301-large.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <div class="absolute inset-0 hero-overlay"></div>
-            <div class="relative text-center p-4 z-10">
-                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight">A World of Wonders Awaits</h1>
-                <p class="mt-4 text-lg md:text-xl max-w-3xl">From sacred sites to thrilling adventures, discover the soul of incredible destinations.</p>
-            </div>
-        </section>
+    <main class="relative z-10 pt-24">
 
-        <!-- Ma Nanda Devi Special Section -->
-        <section id="special-blessing" class="py-20 special-section">
-            <div class="container mx-auto px-6 text-center reveal">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">A Divine Blessing: Ma Nanda Devi</h2>
-                <div class="max-w-xs mx-auto mb-8 card rounded-full shadow-2xl overflow-hidden p-2 bg-white">
-                    <img src="https://pbs.twimg.com/media/Gyae7D9XEAAFg9s?format=jpg&name=large" alt="Kuldevi Ma Nanda" class="w-full h-auto rounded-full">
-                </div>
-                <div class="max-w-3xl mx-auto">
-                    <p class="text-xl text-gray-700 italic leading-relaxed">
-                        "In every journey, I carry the divine grace of my Kuldevi, Ma Nanda. She is the light that guides my path, the strength in my heart, and the silent protector of my family. Her blessings are the true source of my courage to explore, to learn, and to embrace the wonders of this world."
+        <!-- Hero Section -->
+        <section id="home" class="min-h-[88vh] flex items-center py-16">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-cyan-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>B.TECH CSE '26 • EU VISA-SPONSORSHIP & REMOTE READY</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] tracking-tight">
+                        Engineering <br>
+                        <span class="hero-gradient">Scalable Cloud</span> <br>
+                        & AI Systems.
+                    </h1>
+
+                    <p class="text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
+                        I'm <strong class="text-white font-semibold">Asmit Singh</strong>—a Full-Stack & Backend Software Engineer building production-grade platforms in <span class="text-cyan-300 font-medium">Java 21, Python, TypeScript, and AWS</span>. Designed for European engineering teams seeking clean architecture and high ownership.
                     </p>
-                </div>
-            </div>
-        </section>
 
-        <!-- Interactive Map Section -->
-        <section id="map" class="py-20">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-4xl font-bold mb-4">An Interactive Journey</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto mb-12">Hover over a marker to get a sneak peek, then click to explore the destination in detail.</p>
-                <div id="map-container" class="reveal">
-                    <!-- Markers with Image Tooltips -->
-                    <div data-target="khatushyam" class="map-marker" style="top: 33%; left: 38%;"><div class="tooltip"><img src="https://pbs.twimg.com/media/Gyae_aiWAAAGxxc?format=jpg&name=small" alt="Khatu Shyam Preview"><div class="tooltip-text">Khatu Shyam</div></div></div>
-                    <div data-target="haridwar" class="map-marker" style="top: 22%; left: 46%;"><div class="tooltip"><img src="https://pbs.twimg.com/media/Gyab7yHXgAAehZI?format=png&name=small" alt="Haridwar Preview"><div class="tooltip-text">Haridwar</div></div></div>
-                    <div data-target="rishikesh" class="map-marker" style="top: 21%; left: 45%;"><div class="tooltip"><img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/PXL_20230428_054707146-M9a9y.jpg" alt="Rishikesh Preview"><div class="tooltip-text">Rishikesh</div></div></div>
-                    <div data-target="vrindavan" class="map-marker" style="top: 32%; left: 44%;"><div class="tooltip"><img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.01-AM-LbXp6.jpeg" alt="Vrindavan Preview"><div class="tooltip-text">Vrindavan</div></div></div>
-                    <div data-target="tajmahal" class="map-marker" style="top: 33%; left: 46%;"><div class="tooltip"><img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.06-AM-(1)-BZqkH.jpeg" alt="Taj Mahal Preview"><div class="tooltip-text">Taj Mahal</div></div></div>
-                    <div data-target="rajasthan" class="map-marker" style="top: 35%; left: 32%;"><div class="tooltip"><img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.08-AM-waqMx.jpeg" alt="Rajasthan Preview"><div class="tooltip-text">Rajasthan</div></div></div>
-                    <div data-target="chitrakoot" class="map-marker" style="top: 42%; left: 55%;"><div class="tooltip"><img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/images-852bf.jpg" alt="Chitrakoot Preview"><div class="tooltip-text">Chitrakoot</div></div></div>
-                </div>
-            </div>
-        </section>
-        
-        <div id="destinations">
-        <!-- Khatu Shyam Section -->
-        <section id="khatushyam" class="py-20 bg-white">
-            <div class="container mx-auto px-6 reveal">
-                <div class="text-center">
-                    <h2 class="text-4xl font-bold mb-12">Khatu Shyam Temple: The Legend of the Great Donor</h2>
-                </div>
-                <div class="flex flex-col md:flex-row items-center gap-8">
-                    <div class="md:w-1/2">
-                        <img src="https://pbs.twimg.com/media/Gyae_aiWAAAGxxc?format=jpg&name=large" alt="Khatu Shyam Temple" class="w-full h-auto object-cover rounded-2xl shadow-lg card">
+                    <!-- Recruiter Quick-Stats Bar -->
+                    <div class="grid grid-cols-3 gap-4 max-w-lg pt-2">
+                        <div class="neo-card p-3.5 rounded-xl">
+                            <div class="font-display text-2xl font-bold text-white">4+</div>
+                            <div class="font-mono text-[11px] text-slate-400 uppercase">Production Builds</div>
+                        </div>
+                        <div class="neo-card p-3.5 rounded-xl">
+                            <div class="font-display text-2xl font-bold text-cyan-400">EU / JP</div>
+                            <div class="font-mono text-[11px] text-slate-400 uppercase">Relocation Ready</div>
+                        </div>
+                        <div class="neo-card p-3.5 rounded-xl">
+                            <div class="font-display text-2xl font-bold text-emerald-400">70B</div>
+                            <div class="font-mono text-[11px] text-slate-400 uppercase">NIM AI Live</div>
+                        </div>
                     </div>
-                    <div class="md:w-1/2">
-                        <h3 class="text-3xl font-bold mb-4">A Tale of Sacrifice</h3>
-                        <p class="text-lg text-gray-700 leading-relaxed mb-4">The temple honors Barbarika, a powerful warrior from the Mahabharata era. He was blessed with three infallible arrows but vowed to support the weaker side in the great war. To prevent him from altering the war's outcome, Lord Krishna, disguised as a Brahmin, asked for his head in charity.</p>
-                        <ul class="list-disc list-inside text-gray-600 space-y-2">
-                            <li><strong>The Great Sacrifice:</strong> Barbarika willingly sacrificed his head, earning Krishna's blessing to be worshipped in the Kali Yuga as Shyam.</li>
-                            <li><strong>The Divine Head (Sheesh):</strong> The temple's main deity is the sacred head of Barbarika, discovered buried in the village of Khatu.</li>
-                            <li><strong>A Beacon of Hope:</strong> Today, millions of devotees visit the temple, believing that Shyam Baba fulfills the wishes of the faithful, earning him the name "Hare Ka Sahara" (Supporter of the Defeated).</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Vrindavan Section -->
-        <section id="vrindavan" class="py-20">
-            <div class="container mx-auto px-6 reveal">
-                <h2 class="text-4xl font-bold text-center mb-12">Vrindavan: The Divine Abode</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
-                    <div class="card p-6 bg-white rounded-2xl shadow-lg">
-                        <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.01-AM-LbXp6.jpeg" alt="Vrindavan Temple" class="w-full h-56 object-cover rounded-xl mb-4">
-                        <h4 class="font-bold text-xl mb-2">Heart of Devotion</h4>
-                        <p class="text-gray-600">Vrindavan is intrinsically linked to Lord Krishna's life. Key sites like the Banke Bihari Temple and the grand ISKCON temple draw millions of devotees annually.</p>
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <a href="#ai-assistant" class="px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-sm shadow-[0_0_30px_rgba(6,182,212,0.35)] hover:brightness-110 transition flex items-center gap-2">
+                            <span>Interview My NVIDIA AI</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </a>
+                        <a href="resume.pdf" download="Asmit_Singh_Resume.pdf" class="px-7 py-4 rounded-xl neo-card text-white font-semibold text-sm hover:border-cyan-400/50 transition">
+                            Download CV (PDF)
+                        </a>
                     </div>
-                    <div class="lg:col-span-2 card p-6 bg-white rounded-2xl shadow-lg">
-                        <h3 class="text-2xl font-bold mb-4">Prem Mandir & Sacred Ghats</h3>
-                        <p class="text-gray-600 mb-4">Prem Mandir is a modern marvel, dazzling visitors with its intricate carvings and spectacular evening light shows. Along the sacred Yamuna River, Keshi Ghat remains a vital center for ritual bathing and mesmerizing Aarti ceremonies.</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.01-AM-(1)-OXcML.jpeg" alt="Prem Mandir" class="w-full h-48 object-cover rounded-xl">
-                            <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.00-AM-G3i-J.jpeg" alt="Yamuna River Ghat" class="w-full h-48 object-cover rounded-xl">
+                </div>
+
+                <!-- Futuristic Biometric Profile Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-emerald-400 opacity-40 blur-xl"></div>
+                        <div class="relative neo-card rounded-3xl p-6 border border-white/15">
+                            <div class="flex justify-between items-center font-mono text-[11px] text-slate-400 mb-4">
+                                <span>ID // ASMIT-SINGH-2026</span>
+                                <span class="text-emerald-400">● ONLINE</span>
+                            </div>
+                            <div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
+                                <img id="profile-picture" src="me.jpeg" alt="Asmit Singh" class="w-full h-full object-cover">
+                                <div class="scan-line"></div>
+                            </div>
+                            <div class="mt-5 flex items-center justify-between">
+                                <div>
+                                    <div class="font-display font-bold text-white text-lg">Asmit Singh</div>
+                                    <div class="font-mono text-xs text-cyan-400">B.Tech CSE • Full-Stack & Backend</div>
+                                </div>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 font-mono text-xs text-emerald-300">
+                                    Open to Work
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Taj Mahal Section -->
-        <section id="tajmahal" class="py-20 bg-white">
-            <div class="container mx-auto px-6 reveal">
-                <h2 class="text-4xl font-bold text-center mb-12">The Taj Mahal: A Symbol of Love</h2>
-                <div class="flex flex-col md:flex-row-reverse items-center gap-8">
-                    <div class="md:w-1/2">
-                        <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.06-AM-(1)-BZqkH.jpeg" alt="The Taj Mahal" class="w-full h-auto object-cover rounded-2xl shadow-lg card">
+        <!-- Engineering Philosophy -->
+        <section id="about" class="py-20">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="neo-card rounded-3xl p-8 md:p-12 border border-white/10">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">01 // Engineering Profile</span>
+                            <h2 class="font-display text-3xl md:text-4xl font-bold text-white mt-1">Built for European Engineering Standards</h2>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 border border-white/10">ITS Engineering College '26</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/5 text-emerald-300 border border-emerald-500/20">English Fluent • Learning Ukrainian</span>
+                        </div>
                     </div>
-                    <div class="md:w-1/2">
-                        <h3 class="text-3xl font-bold mb-4">An Emperor's Promise</h3>
-                        <p class="text-lg text-gray-700 leading-relaxed mb-4">The Taj Mahal is more than a building; it's a poem in marble. Commissioned by Emperor Shah Jahan for his wife Mumtaz Mahal, its perfect symmetry and intricate carvings make it an enduring symbol of devotion.</p>
-                        <p class="text-gray-600">The mausoleum's exquisite inlay work features 28 types of semi-precious stones. For the best experience, visit at sunrise when the marble glows with a soft, ethereal light.</p>
+                    <p class="text-slate-300 text-lg leading-relaxed">
+                        I specialize in building reliable, maintainable software systems from database schema to cloud deployment. My engineering work spans <span class="text-white font-semibold">Java 21 & Spring Boot</span> enterprise services, <span class="text-cyan-300 font-semibold">TypeScript / React / Node.js</span> full-stack applications, and <span class="text-emerald-300 font-semibold">Python & NVIDIA NIM</span> AI pipelines. Whether designing normalized PostgreSQL schemas with Prisma or containerizing microservices with Docker, I prioritize clean code, observability, and measurable business impact.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Matrix -->
+        <section id="skills" class="py-20">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="mb-12">
+                    <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">02 // Capabilities</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white mt-1">Technical Stack Matrix</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Column 1 -->
+                    <div class="neo-card rounded-2xl p-7">
+                        <div class="font-mono text-xs text-cyan-400 mb-2">CORE_LANGUAGES</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-6">Languages & Algorithms</h3>
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-2"><span class="text-slate-200 font-medium">C++ (Data Structures & Algorithms)</span><span class="font-mono text-cyan-400">95%</span></div>
+                                <div class="meter-bg"><div class="meter-fill" data-width="95%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2"><span class="text-slate-200 font-medium">Python</span><span class="font-mono text-cyan-400">90%</span></div>
+                                <div class="meter-bg"><div class="meter-fill" data-width="90%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2"><span class="text-slate-200 font-medium">Java 21 (OOP & Concurrency)</span><span class="font-mono text-cyan-400">86%</span></div>
+                                <div class="meter-bg"><div class="meter-fill" data-width="86%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2"><span class="text-slate-200 font-medium">TypeScript & JavaScript (ES6+)</span><span class="font-mono text-cyan-400">84%</span></div>
+                                <div class="meter-bg"><div class="meter-fill" data-width="84%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2 -->
+                    <div class="neo-card rounded-2xl p-7">
+                        <div class="font-mono text-xs text-emerald-400 mb-2">CLOUD_&_BACKEND</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-6">Frameworks & Infrastructure</h3>
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-2"><span class="text-slate-200 font-medium">React.js / Next.js / Tailwind CSS</span><span class="font-mono text-emerald-400">84%</span></div>
+                                <div class="meter-bg"><div class="meter-fill" data-width="84%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2"><span class="text-slate-200 font-medium">Spring Boot / Node.js / Express</span><span class="font-mono text-emerald-400">82%</span></div>
+                                <div class="meter-bg"><div class="meter-fill" data-width="82%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2"><span class="text-slate-200 font-medium">PostgreSQL / MySQL / Prisma ORM</span><span class="font-mono text-emerald-400">85%</span></div>
+                                <div class="meter-bg"><div class="meter-fill" data-width="85%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2"><span class="text-slate-200 font-medium">AWS / Docker / GitHub Actions</span><span class="font-mono text-emerald-400">80%</span></div>
+                                <div class="meter-bg"><div class="meter-fill" data-width="80%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div class="neo-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="font-mono text-xs text-indigo-400 mb-2">AI_&_DELIVERY</div>
+                            <h3 class="font-display text-xl font-bold text-white mb-6">AI Systems & Workflow</h3>
+                            <ul class="space-y-3.5 text-sm text-slate-300">
+                                <li class="flex items-center gap-3"><span class="text-emerald-400 font-mono">01</span> NVIDIA NIM & LLM Agent Workflows</li>
+                                <li class="flex items-center gap-3"><span class="text-emerald-400 font-mono">02</span> RESTful API Design & Serverless Proxies</li>
+                                <li class="flex items-center gap-3"><span class="text-emerald-400 font-mono">03</span> OCR & Applied Computer Vision</li>
+                                <li class="flex items-center gap-3"><span class="text-cyan-400 font-mono">04</span> CI/CD Automation & Clean Git Hygiene</li>
+                                <li class="flex items-center gap-3"><span class="text-cyan-400 font-mono">05</span> Agile Ownership & Technical Documentation</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-slate-400">
+                            ENV: Linux / Windows • VS Code • Docker
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Rajasthan Section -->
-        <section id="rajasthan" class="py-20">
-            <div class="container mx-auto px-6 reveal">
-                <h2 class="text-4xl font-bold text-center mb-12">Rajasthan: The Land of Kings</h2>
+        <!-- Featured Projects -->
+        <section id="projects" class="py-20">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">03 // Production Builds</span>
+                        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mt-1">Featured Engineering Work</h2>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <button class="filter-btn active px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 font-bold transition" data-filter="all">ALL</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg neo-card text-slate-300 hover:text-white transition" data-filter="fullstack">FULL-STACK</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg neo-card text-slate-300 hover:text-white transition" data-filter="backend">BACKEND</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg neo-card text-slate-300 hover:text-white transition" data-filter="ai">AI / ML</button>
+                    </div>
+                </div>
+
+                <!-- Flagship Project -->
+                <div class="project-card neo-card rounded-3xl p-8 md:p-10 mb-8 border border-cyan-500/30" data-category="fullstack backend">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 font-mono text-xs text-cyan-300">
+                            FLAGSHIP SYSTEM • CONTINUOUS EVOLUTION
+                        </span>
+                        <span class="font-mono text-xs text-emerald-400">Architecture: React + Node + SQL/Prisma + AWS</span>
+                    </div>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold text-white mb-3">Smart Pharmacy Management System</h3>
+                    <p class="text-slate-300 leading-relaxed max-w-4xl mb-6">
+                        Originally engineered as my B.Tech graduation capstone and actively evolved into a cloud-ready SaaS platform. Automates medicine inventory tracking, batch/expiry alerts, supplier procurement, prescription verification, and real-time revenue analytics.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-cyan-300 border border-white/10">React.js</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-cyan-300 border border-white/10">Node.js</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-emerald-300 border border-white/10">PostgreSQL / MySQL</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-emerald-300 border border-white/10">Prisma ORM</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-indigo-300 border border-white/10">AWS Cloud</span>
+                    </div>
+                </div>
+
+                <!-- 4-Card Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="card bg-white rounded-2xl shadow-lg p-6">
-                        <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.08-AM-waqMx.jpeg" alt="Chittorgarh Fort" class="w-full h-64 object-cover rounded-xl mb-4">
-                        <h3 class="text-2xl font-bold mb-2">Chittorgarh Fort</h3>
-                        <p class="text-gray-600">A sprawling UNESCO site, Chittorgarh is a symbol of Rajput valor. It houses historical structures like the Vijay Stambh (Victory Tower) and Padmini's Palace, embodying the heroic spirit of its past.</p>
+                    <div class="project-card neo-card rounded-2xl p-7 flex flex-col justify-between" data-category="backend">
+                        <div>
+                            <div class="flex justify-between items-center mb-3 font-mono text-xs">
+                                <span class="text-emerald-400">ENTERPRISE BACKEND</span>
+                                <a href="https://github.com/asmit4e" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400">GitHub &nearr;</a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Carbon Accounting Engine</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                High-integrity backend service built with Java 21 and Spring Boot to ingest operational activity data, calculate emissions factors, and generate auditable sustainability reports.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+                            <span class="px-2.5 py-1 rounded bg-white/5">Java 21</span>
+                            <span class="px-2.5 py-1 rounded bg-white/5">Spring Boot</span>
+                            <span class="px-2.5 py-1 rounded bg-white/5">REST API</span>
+                        </div>
                     </div>
-                    <div class="card bg-white rounded-2xl shadow-lg p-6">
-                        <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/Gaumukh-River-Chittorgarh-Fort-1024x639-nf9i6.jpg" alt="Rajasthan Heritage" class="w-full h-64 object-cover rounded-xl mb-4">
-                        <h3 class="text-2xl font-bold mb-2">Vibrant Culture & Heritage</h3>
-                        <p class="text-gray-600">Rajasthan's culture is a vibrant tapestry of traditions, with colorful festivals and folk dances like Ghoomar. The state is renowned for exquisite handicrafts and flavorful cuisine.</p>
+
+                    <div class="project-card neo-card rounded-2xl p-7 flex flex-col justify-between" data-category="ai fullstack">
+                        <div>
+                            <div class="flex justify-between items-center mb-3 font-mono text-xs">
+                                <span class="text-cyan-400">AI INTELLIGENCE</span>
+                                <a href="https://github.com/asmit4e" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400">GitHub &nearr;</a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Pulse — AI News Platform</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                Real-time news aggregation engine pulling global headlines via REST APIs and applying LLM pipelines for automated summarization, topic classification, and sentiment analysis.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+                            <span class="px-2.5 py-1 rounded bg-white/5">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-white/5">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded bg-white/5">LLM APIs</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card neo-card rounded-2xl p-7 flex flex-col justify-between" data-category="ai">
+                        <div>
+                            <div class="flex justify-between items-center mb-3 font-mono text-xs">
+                                <span class="text-indigo-400">COMPUTER VISION & OCR</span>
+                                <div class="space-x-3">
+                                    <a href="https://asmit4e.github.io/Visual-Math-Teacher/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Live &nearr;</a>
+                                    <a href="https://github.com/asmit4e/Visual-Math-Teacher" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white">Code &nearr;</a>
+                                </div>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Visual Math Teacher</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                EdTech AI solver utilizing Optical Character Recognition (OCR) and machine learning models to scan printed or handwritten equations and generate guided step-by-step solutions.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+                            <span class="px-2.5 py-1 rounded bg-white/5">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-white/5">OCR</span>
+                            <span class="px-2.5 py-1 rounded bg-white/5">Machine Learning</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card neo-card rounded-2xl p-7 flex flex-col justify-between" data-category="fullstack">
+                        <div>
+                            <div class="flex justify-between items-center mb-3 font-mono text-xs">
+                                <span class="text-purple-400">FRONTEND ARCHITECTURE</span>
+                                <div class="space-x-3">
+                                    <a href="https://asmit4e.github.io/social-media-hub/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Live &nearr;</a>
+                                    <a href="https://github.com/asmit4e/social-media-hub" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white">Code &nearr;</a>
+                                </div>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Social Link Hub</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                Zero-bloat, fast-loading developer identity portal centralizing repositories, live demos, and verified professional channels.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+                            <span class="px-2.5 py-1 rounded bg-white/5">HTML5</span>
+                            <span class="px-2.5 py-1 rounded bg-white/5">CSS3</span>
+                            <span class="px-2.5 py-1 rounded bg-white/5">JavaScript</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Rishikesh Section -->
-        <section id="rishikesh" class="py-20 bg-white">
-            <div class="container mx-auto px-6 reveal">
-                <h2 class="text-4xl font-bold text-center mb-12">Rishikesh: The Spiritual Gateway</h2>
-                 <div class="flex flex-col md:flex-row items-center gap-8">
-                    <div class="md:w-1/2">
-                        <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/PXL_20230428_054707146-M9a9y.jpg" alt="Rishikesh by the Ganges" class="w-full h-auto object-cover rounded-2xl shadow-lg card">
+        <!-- Journey & CV -->
+        <section id="journey" class="py-16">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="neo-card rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-cyan-400">ENGINEERING LOG</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-1 mb-3">My Exploring Journey</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Interactive timeline covering hackathons, IEEE International Conference volunteering, system prototypes, and continuous learning milestones.
+                        </p>
                     </div>
-                    <div class="md:w-1/2">
-                        <h3 class="text-3xl font-bold mb-4">Yoga, Spirit, and Adventure</h3>
-                        <p class="text-lg text-gray-700 leading-relaxed mb-4">Known as the "Yoga Capital of the World," Rishikesh offers a tranquil environment for inner reflection. It gained global fame after The Beatles visited in 1968.</p>
-                        <p class="text-gray-600">Beyond its ashrams, Rishikesh is an adventure hub. The iconic Laxman Jhula bridge sways over the Ganges, where thrill-seekers come for white-water rafting and bungee jumping.</p>
+                    <div class="flex gap-3">
+                        <a href="https://asmit4e.github.io/Exploring-journey/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-semibold text-sm hover:bg-cyan-500/30 transition">
+                            Open Timeline &nearr;
+                        </a>
+                        <a href="https://github.com/asmit4e/Exploring-journey" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl neo-card text-slate-300 font-semibold text-sm hover:text-white transition">
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="neo-card rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-emerald-400">VERIFIED DOSSIER</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-1 mb-3">Curriculum Vitae</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Review my full academic record (B.Tech CSE, ITS Engineering College), certifications, DSA training, and technical experience.
+                        </p>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://asmit4e.github.io/CV/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:brightness-110 transition">
+                            View Web CV &nearr;
+                        </a>
+                        <a href="resume.pdf" download="Asmit_Singh_Resume.pdf" class="px-5 py-2.5 rounded-xl neo-card text-slate-300 font-semibold text-sm hover:text-white transition">
+                            Download PDF
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Haridwar Section -->
-        <section id="haridwar" class="py-20">
-            <div class="container mx-auto px-6 reveal">
-                <div class="text-center">
-                    <h2 class="text-4xl font-bold mb-12">Har Ki Pauri, Haridwar: Footsteps of the Gods</h2>
+        <!-- Live NVIDIA NIM AI Assistant -->
+        <section id="ai-assistant" class="py-20">
+            <div class="max-w-5xl mx-auto px-6">
+                <div class="text-center mb-10">
+                    <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase">04 // Live Inference Engine</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white mt-1">NVIDIA NIM Recruiter Assistant</h2>
+                    <p class="text-slate-400 text-sm mt-2">
+                        Running <span class="text-emerald-400 font-mono">meta/llama-3.3-70b-instruct</span> via edge proxy. Ask anything about Asmit's architecture, stack, or EU relocation readiness.
+                    </p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                    <img src="https://pbs.twimg.com/media/Gyab7yHXgAAehZI?format=png&name=large" alt="Ganga Aarti at Har Ki Pauri" class="w-full h-auto object-cover rounded-2xl shadow-lg card">
-                    <img src="https://pbs.twimg.com/media/Gyabs3eWcAAZacY?format=jpg&name=large" alt="Devotees at Har Ki Pauri" class="w-full h-auto object-cover rounded-2xl shadow-lg card">
-                </div>
-                <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-lg card">
-                    <h3 class="text-3xl font-bold mb-4">A Sacred Ghat</h3>
-                    <p class="text-lg text-gray-700 leading-relaxed mb-4">Har Ki Pauri, literally "Footsteps of the Lord," is one of the most sacred ghats on the Ganges. It is believed to be the precise spot where the divine nectar (Amrit) fell during a celestial battle.</p>
-                    <p class="text-gray-600">The highlight is the evening Ganga Aarti, a mesmerizing ceremony of light and sound. Thousands of devotees gather as priests perform rituals with fire and chant, creating an atmosphere of intense spiritual energy.</p>
-                </div>
-            </div>
-        </section>
 
-        <!-- Chitrakoot Section -->
-        <section id="chitrakoot" class="py-20 bg-white">
-            <div class="container mx-auto px-6 reveal">
-                <h2 class="text-4xl font-bold text-center mb-12">Chitrakoot: A Sacred Land</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                    <div class="card bg-white rounded-2xl shadow-lg p-6">
-                        <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/images-852bf.jpg" alt="Temples in Chitrakoot" class="w-full h-64 object-cover rounded-xl mb-4">
-                        <h3 class="text-2xl font-bold mb-2">Footsteps of Rama</h3>
-                        <p class="text-gray-600">Chitrakoot is famously associated with the exile of Lord Rama, Sita, and Lakshmana. Sites like Ramghat and the Gupt Godavari caves are steeped in mythological history.</p>
+                <div class="neo-card rounded-3xl overflow-hidden border border-emerald-500/30 shadow-[0_0_50px_rgba(16,185,129,0.12)]">
+                    <!-- Terminal Header -->
+                    <div class="bg-[#090f1e] px-6 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            <span class="ml-2 font-mono text-xs text-slate-300">nim-agent@asmit.sys:~</span>
+                        </div>
+                        <div id="ai-connection-status" class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                            ● READY • LLAMA-3.3-70B
+                        </div>
                     </div>
-                    <div class="card bg-white rounded-2xl shadow-lg p-6">
-                        <img src="https://cdn.dorik.com/6678eaecca55530011b62363/images/WhatsApp-Image-2024-06-24-at-11.02.02-AM-vg9YH.jpeg" alt="Kamadgiri Hill" class="w-full h-64 object-cover rounded-xl mb-4">
-                        <h3 class="text-2xl font-bold mb-2">Kamadgiri Hill</h3>
-                        <p class="text-gray-600">Considered the heart of Chitrakoot, pilgrims perform a 5km parikrama around this sacred hill, which is dotted with temples and believed to fulfill wishes.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        </div>
 
-        <!-- Rafting Section -->
-        <section id="rafting" class="py-20">
-            <div class="container mx-auto px-6 reveal">
-                <div class="text-center">
-                    <h2 class="text-4xl font-bold mb-4">Rafting Adventure 2025: More Than Just Rapids</h2>
-                    <p class="text-gray-600 max-w-3xl mx-auto mb-12">Conquer the thrilling rapids of the Ganges in Rishikesh. An unforgettable experience of teamwork, adrenaline, and stunning natural beauty.</p>
-                </div>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 gallery mb-12">
-                    <a href="https://pbs.twimg.com/media/GyaVVWaXQAAWF3Z?format=jpg&name=large" class="card rounded-2xl shadow-lg overflow-hidden block"><img src="https://pbs.twimg.com/media/GyaVVWaXQAAWF3Z?format=jpg&name=large" alt="Rafting team on the river" class="w-full h-full object-cover"></a>
-                    <a href="https://pbs.twimg.com/media/GyaVRddW0AA15et?format=jpg&name=large" class="card rounded-2xl shadow-lg overflow-hidden block"><img src="https://pbs.twimg.com/media/GyaVRddW0AA15et?format=jpg&name=large" alt="Rafting boat in the rapids" class="w-full h-full object-cover"></a>
-                    <a href="https://pbs.twimg.com/media/GyaVL42XMAACyLA?format=jpg&name=large" class="card rounded-2xl shadow-lg overflow-hidden block"><img src="https://pbs.twimg.com/media/GyaVL42XMAACyLA?format=jpg&name=large" alt="Paddling through the water" class="w-full h-full object-cover"></a>
-                    <a href="https://pbs.twimg.com/media/GyaVHNyWgAAE28P?format=jpg&name=large" class="card rounded-2xl shadow-lg overflow-hidden block"><img src="https://pbs.twimg.com/media/GyaVHNyWgAAE28P?format=jpg&name=large" alt="Enjoying the rafting adventure" class="w-full h-full object-cover"></a>
-                </div>
-                <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-lg card">
-                    <h3 class="text-2xl font-bold mb-4">Lessons from the River</h3>
-                    <p class="text-gray-700 mb-4">Why go rafting? It's a raw, unfiltered encounter with nature's power. It’s about feeling the spray of the Ganges, the pull of the current, and the shared thrill of navigating the unknown. It’s an escape from the digital world and a plunge into an exhilarating reality.</p>
-                    <p class="text-gray-700">From this adventure, I learned the true meaning of teamwork and trust. Every paddle stroke had to be in sync, and we relied on our guide and each other to conquer each rapid. This experience wasn't just about the adrenaline; it was about discovering a new level of personal resilience.</p>
+                    <!-- Chat Log -->
+                    <div id="chat-container" class="h-[400px] overflow-y-auto p-6 space-y-4 bg-[#04070f]"></div>
+
+                    <!-- Recruiter One-Click Prompts -->
+                    <div class="px-6 py-3 bg-[#080d1a] border-t border-white/10 flex flex-wrap gap-2">
+                        <button type="button" class="quick-prompt font-mono text-xs px-3.5 py-1.5 rounded-lg bg-white/5 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20 transition">
+                            Why hire Asmit for a European tech team?
+                        </button>
+                        <button type="button" class="quick-prompt font-mono text-xs px-3.5 py-1.5 rounded-lg bg-white/5 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition">
+                            Explain Smart Pharmacy System architecture
+                        </button>
+                        <button type="button" class="quick-prompt font-mono text-xs px-3.5 py-1.5 rounded-lg bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">
+                            List his Java, Python & Cloud skills
+                        </button>
+                    </div>
+
+                    <!-- Input Bar -->
+                    <form id="chat-form" class="p-4 bg-[#090f1e] border-t border-white/10 flex gap-3">
+                        <input type="text" id="chat-input" autocomplete="off" class="flex-grow px-4 py-3.5 rounded-xl bg-[#04070f] text-white text-sm border border-white/15 focus:outline-none focus:border-cyan-400 transition" placeholder="Type your question for Asmit's NVIDIA AI..." />
+                        <button type="submit" id="send-button" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-sm hover:brightness-110 transition flex items-center gap-2 shrink-0">
+                            <span>Send</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </form>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="py-20 bg-gray-800 text-white">
-            <div class="container mx-auto px-6 text-center reveal">
-                <h2 class="text-4xl font-bold mb-4">Plan Your Own Journey</h2>
-                <p class="text-gray-300 max-w-2xl mx-auto mb-8">Inspired to explore? Get in touch for tips, stories, or collaborations. Let's share the adventure.</p>
-                <a href="https://asmit4e.github.io/Connect-Me./" target="_blank" rel="noopener noreferrer" class="bg-red-500 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-red-600 transition duration-300 text-lg">
-                    Contact Me
-                </a>
+        <section id="contact" class="py-20">
+            <div class="max-w-5xl mx-auto px-6">
+                <div class="neo-card rounded-3xl p-10 md:p-14 text-center border border-white/10">
+                    <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">05 // Direct Channel</span>
+                    <h2 class="font-display text-3xl md:text-5xl font-bold text-white mt-2 mb-4">Let's Build Together</h2>
+                    <p class="text-slate-300 max-w-xl mx-auto mb-8">
+                        Available for full-time Software Engineer, Full-Stack, and Backend roles across Europe (Germany, Netherlands, Sweden, Poland) and remote teams worldwide.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="mailto:asmit.singh.in@gmail.com" class="px-8 py-4 rounded-xl bg-white text-slate-950 font-bold text-sm hover:bg-cyan-300 transition">
+                            asmit.singh.in@gmail.com &nearr;
+                        </a>
+                        <button type="button" id="copy-email-btn" class="px-6 py-4 rounded-xl neo-card font-mono text-xs text-cyan-300 hover:border-cyan-400 transition">
+                            COPY_EMAIL_ADDRESS
+                        </button>
+                    </div>
+
+                    <div class="mt-10 flex justify-center gap-6 text-slate-400">
+                        <a href="https://www.linkedin.com/in/asmit-s-795b97287?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition font-mono text-sm">LinkedIn &nearr;</a>
+                        <a href="https://github.com/asmit4e" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition font-mono text-sm">GitHub &nearr;</a>
+                        <a href="https://x.com/sasmit959?t=6IfuQ7fWLkQz5T3KC2o7AA&s=09" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition font-mono text-sm">X / Twitter &nearr;</a>
+                        <a href="https://asmit4e.github.io/Connect-Me./" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition font-mono text-sm">Connect-Me &nearr;</a>
+                    </div>
+                </div>
             </div>
         </section>
+
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 text-center py-8">
-        <div class="container mx-auto px-6">
-            <p>&copy; 2025 Thrilling Journeys. All Rights Reserved.</p>
-            <p class="text-sm mt-2">Crafted to inspire your next adventure.</p>
-        </div>
+    <footer class="relative z-10 border-t border-white/10 py-8 text-center font-mono text-xs text-slate-500">
+        <div id="live-clock-footer" class="max-w-7xl mx-auto px-6"></div>
     </footer>
 
-    <!-- Lightbox Modal for Gallery -->
-    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black opacity-90"></div>
-        <img id="lightbox-img" src="" alt="Enlarged gallery view" class="relative z-10 rounded-lg shadow-2xl">
-        <button id="lightbox-close" class="absolute top-4 right-4 text-white text-3xl">&times;</button>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Mobile menu toggle
-            const menuBtn = document.getElementById('menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-            mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
-            // Interactive Map Logic
-            document.querySelectorAll('.map-marker').forEach(marker => {
-                marker.addEventListener('click', () => {
-                    const targetId = marker.dataset.target;
-                    document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
-                });
-            });
-
-            // Image Lightbox Logic
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            const lightboxClose = document.getElementById('lightbox-close');
-            document.querySelectorAll('.gallery a').forEach(link => {
-                link.addEventListener('click', e => {
-                    e.preventDefault();
-                    lightboxImg.src = link.href;
-                    lightbox.classList.remove('hidden');
-                    lightbox.classList.add('flex');
-                });
-            });
-            const closeLightbox = () => {
-                lightbox.classList.add('hidden');
-                lightbox.classList.remove('flex');
-            };
-            lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-            lightboxClose.addEventListener('click', closeLightbox);
-
-            // Scroll Animation Logic
-            const revealElements = document.querySelectorAll('.reveal');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.1 });
-            revealElements.forEach(el => observer.observe(el));
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
